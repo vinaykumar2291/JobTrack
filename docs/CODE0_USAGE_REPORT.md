@@ -30,3 +30,21 @@
 - Published the project and screenshots on GitHub.
 
 **GitHub Repository:** https://github.com/vinaykumar2291/JobTrack
+
+## Activity 3: API Integration and Frontend-Backend Communication Review
+
+**Purpose:** Evaluate communication between the React frontend and Express backend.
+
+**Code0 assistance:** Reviewed Axios configuration, API base URL, CRUD requests, response handling, loading and error states, network failures, and CORS configuration.
+
+**Key findings:**
+- API base URL is hard-coded to localhost.
+- Axios requests have no timeout configuration.
+- Network errors could provide clearer messages.
+- Refresh failures after successful updates can leave stale data.
+- Health endpoint does not verify database connectivity.
+- Production CORS configuration should be restricted to the frontend origin.
+
+**Independent verification:** Confirmed that the frontend and backend run successfully, CRUD operations work, and the Git working tree remains clean. No changes were made based on this review.
+
+**Outcome:** Identified practical improvements for deployment readiness and API reliability.
