@@ -79,3 +79,24 @@ GitHub: https://github.com/vinaykumar2291
 
 ### Search and Filter
 ![Search and Filter](docs/screenshots/search-filter.png)
+
+## AI Development Experience – Code0
+
+I used the Code0 VS Code extension during the development and review of JobTrack.
+
+### 1. MERN Architecture Review
+- **Assistance:** Reviewed the project structure, frontend/backend architecture, MongoDB configuration, controllers, routes and models.
+- **Independent verification:** Manually tested CRUD operations, search and status filtering.
+- **Outcome:** Identified architecture, validation and deployment improvements.
+
+### 2. Input Validation and Error Handling Review
+- **Assistance:** Reviewed React form validation, Express routes, Mongoose validation, MongoDB ID handling and error responses.
+- **Independent verification:** Reviewed the identified code locations and ran ESLint successfully.
+- **Outcome:** Identified missing field limits, nullable values, request-body handling and security improvements.
+
+### 3. API Integration and Reliability Review
+- **Assistance:** Reviewed Axios configuration, CRUD requests, loading states, network errors, API responses and CORS.
+- **Independent verification:** Confirmed that frontend and backend communication and CRUD workflows work locally.
+- **Outcome:** Identified improvements for deployment configuration, request timeouts and error handling.
+
+Code0 was used as a development review assistant. I independently tested the application and reviewed the recommendations. No unverified Code0-generated changes were included.
