@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import {
   getApplications,
@@ -16,7 +17,6 @@ const STATS = [
   { label: "Rejected", status: "Rejected" },
 ];
 
-// Today's date as YYYY-MM-DD in the user's own time zone
 const getToday = () => {
   const now = new Date();
   const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
@@ -32,9 +32,10 @@ const getEmptyForm = () => ({
   notes: "",
 });
 
-// Dates are stored as UTC midnight, so display them in UTC
 const formatDate = (date) =>
-  date ? new Date(date).toLocaleDateString(undefined, { timeZone: "UTC" }) : "-";
+  date
+    ? new Date(date).toLocaleDateString(undefined, { timeZone: "UTC" })
+    : "-";
 
 const getErrorMessage = (err, fallback) =>
   err.response?.data?.message || fallback;
@@ -66,8 +67,34 @@ function App() {
     }
   };
 
+  // Initial data loading
   useEffect(() => {
-    fetchApplications();
+    let ignore = false;
+
+    const loadApplications = async () => {
+      try {
+        const result = await getApplications();
+
+        if (!ignore) {
+          setApplications(result.data);
+          setError("");
+        }
+      } catch (err) {
+        if (!ignore) {
+          setError(getErrorMessage(err, "Unable to load applications."));
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadApplications();
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   // Bring the form into view when it opens
@@ -141,7 +168,6 @@ function App() {
     try {
       await deleteApplication(id);
 
-      // Don't leave the form open for a record that no longer exists
       if (id === editingId) {
         closeForm();
       }
