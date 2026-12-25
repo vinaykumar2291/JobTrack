@@ -68,3 +68,14 @@ Manually verified:
 Vinay Kumar
 
 GitHub: https://github.com/vinaykumar2291
+
+## Screenshots
+
+### Dashboard
+![JobTrack Dashboard](docs/screenshots/dashboard.png)
+
+### Add Application
+![Add Application](docs/screenshots/add-application.png)
+
+### Search and Filter
+![Search and Filter](docs/screenshots/search-filter.png)
